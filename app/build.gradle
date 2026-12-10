@@ -1,25 +1,63 @@
 plugins {
-    id 'com.android.application'
+    alias(libs.plugins.android.application)
+    alias(libs.plugins.android.legacy.kapt)
+    id 'io.objectbox'
+}
+
+// Las notificaciones push necesitan app/google-services.json (se descarga del proyecto de Firebase).
+// Sin ese fichero la app compila igual, pero sin notificaciones
+if (file('google-services.json').exists()) {
+    apply plugin: 'com.google.gms.google-services'
 }
 
 android {
-    namespace 'es.unavarra.tlm.dscr_26_00'
-    compileSdk 34
-
-    defaultConfig {
-        applicationId "es.unavarra.tlm.dscr_26_00"
-        minSdk 24
-        targetSdk 34
-        versionCode 1
-        versionName "1.0"
+    namespace 'es.unavarra.tlm.dscr_26_21'
+    compileSdk {
+        version = release(36) {
+            minorApiLevel = 1
+        }
     }
 
+    defaultConfig {
+        applicationId "es.unavarra.tlm.dscr_26_21"
+        minSdk 30
+        targetSdk 36
+        versionCode 1
+        versionName "1.0"
+
+        // Esquema al que vuelve el navegador tras el login de QuizArena (quizarena:/oauth2redirect)
+        manifestPlaceholders = [appAuthRedirectScheme: 'quizarena']
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    buildTypes {
+        release {
+            optimization {
+                enable false
+            }
+        }
+    }
+    buildFeatures {
+        buildConfig true
+    }
     compileOptions {
-        sourceCompatibility JavaVersion.VERSION_1_8
-        targetCompatibility JavaVersion.VERSION_1_8
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
     }
 }
 
 dependencies {
-    implementation 'androidx.appcompat:appcompat:1.6.1'
+    implementation libs.activity.ktx
+    implementation libs.appcompat
+    implementation libs.constraintlayout
+    implementation libs.material
+    implementation libs.asynchttpclient
+    implementation libs.gson
+    implementation libs.appauth
+    implementation platform(libs.firebase.bom)
+    implementation libs.firebase.messaging
+    testImplementation libs.junit
+    androidTestImplementation libs.espresso.core
+    androidTestImplementation libs.ext.junit
 }
