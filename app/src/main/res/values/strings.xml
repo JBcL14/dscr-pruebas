@@ -1,4 +1,9 @@
 <resources>
     <string name="app_name">DSCR</string>
-    <string name="hello">¡Hola!</string>
+    <string name="hello_plain">¡Hola</string>
+    <string name="welcome_male">¡Bienvenido</string>
+    <string name="welcome_female">¡Bienvenida</string>
+    <string name="settings">Configuración</string>
+    <string name="name_hint">Nombre</string>
+    <string name="save">Guardar</string>
 </resources>

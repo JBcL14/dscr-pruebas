@@ -1,0 +1,18 @@
+<resources>
+
+    <style name="Theme.QuizArena" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/primario</item>
+        <item name="colorOnPrimary">@color/sobre_primario</item>
+        <item name="colorPrimaryContainer">@color/primario_claro</item>
+        <item name="colorOnPrimaryContainer">@color/sobre_primario_claro</item>
+        <item name="colorSecondary">@color/primario</item>
+        <item name="colorOnSecondary">@color/sobre_primario</item>
+        <item name="colorSurface">@color/fondo</item>
+        <item name="colorOnSurface">@color/texto</item>
+        <item name="colorOnSurfaceVariant">@color/texto_suave</item>
+        <item name="colorOutline">@color/borde</item>
+        <item name="colorError">@color/error</item>
+        <item name="android:colorBackground">@color/fondo</item>
+    </style>
+
+</resources>
